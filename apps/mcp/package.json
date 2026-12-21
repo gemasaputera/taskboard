@@ -17,13 +17,13 @@
   },
   "dependencies": {
     "@kanban/shared": "workspace:*",
-    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@modelcontextprotocol/sdk": "^1.32.3",
     "zod": "^3.25.76"
   },
   "devDependencies": {
-    "@types/node": "^24.3.0",
+    "@types/node": "^24.19.5",
     "tsup": "^8.5.0",
-    "tsx": "^4.20.5",
+    "tsx": "^4.23.16",
     "typescript": "^5.9.2",
     "vitest": "^3.2.4"
   },
