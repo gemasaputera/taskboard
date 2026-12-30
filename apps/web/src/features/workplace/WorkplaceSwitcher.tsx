@@ -37,7 +37,7 @@ export function WorkplaceSwitcher({ currentWorkplaceId }: { currentWorkplaceId?:
             className="h-9 min-w-0 gap-2 px-2 text-ink hover:bg-surface-soft"
             aria-label="Switch workplace"
           >
-            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-ink text-[10px] font-bold text-white">
+            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-ink text-[10px] font-bold text-surface">
               {current ? current.name.slice(0, 1).toUpperCase() : 'K'}
             </span>
             <span className="max-w-[9rem] truncate text-[13px] font-medium sm:max-w-[16rem]">

@@ -6,7 +6,7 @@ than a web page.
 
 ## Color
 
-Defined as Tailwind v4 theme tokens in `apps/web/src/styles.css`.
+Defined as Tailwind v4 theme tokens in `apps/web/src/theme.css`.
 
 | Token                      | Value     | Use                                            |
 | -------------------------- | --------- | ---------------------------------------------- |
@@ -25,6 +25,11 @@ Tag colors are an eight-swatch palette (`#d1495b`, `#e07a5f`, `#e9c46a`, `#2a9d8
 color is never the only signal.
 
 No gradients, glass effects, or more than one accent hue.
+
+Dark mode keeps the same tokens: `.dark` overrides their values, and the account menu writes the
+user's choice to `User.themePreference` (`light`, `dark`, or `system`). Surfaces that must stay dark
+regardless of theme (the auth panel, modal scrims, and the landing page's dark section) use fixed
+colors instead of the theme-aware `ink` token.
 
 ## Type
 

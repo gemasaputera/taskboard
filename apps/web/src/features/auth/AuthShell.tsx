@@ -19,10 +19,10 @@ const previewCards = [
 export function AuthShell({ title, subtitle, children, footer }: AuthShellProps) {
   return (
     <div className="grid min-h-dvh grid-rows-[1fr_auto] bg-canvas lg:grid-cols-[1.05fr_1fr]">
-      <aside className="relative hidden overflow-hidden bg-ink px-14 py-12 text-white lg:flex lg:flex-col">
+      <aside className="relative hidden overflow-hidden bg-[#1c1917] px-14 py-12 text-white lg:flex lg:flex-col">
         <div className="auth-grid pointer-events-none absolute inset-0 opacity-40" />
         <div className="relative flex items-center gap-3">
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-white text-base font-bold text-ink">
+          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-white text-base font-bold text-[#1c1917]">
             K
           </span>
           <span className="text-lg font-semibold tracking-tight">{APP_NAME}</span>
@@ -68,10 +68,10 @@ export function AuthShell({ title, subtitle, children, footer }: AuthShellProps)
               {previewCards.map((card) => (
                 <div
                   key={card.title}
-                  className="rounded-xl bg-white p-3 text-ink shadow-sm"
+                  className="rounded-xl bg-white p-3 text-[#1c1917] shadow-sm"
                 >
                   <div className="flex items-start gap-2">
-                    <GripVertical className="mt-0.5 h-4 w-4 shrink-0 text-line" />
+                    <GripVertical className="mt-0.5 h-4 w-4 shrink-0 text-[#d8d4cf]" />
                     <div className="min-w-0">
                       <p className="truncate text-[13px] font-medium">{card.title}</p>
                       <span
@@ -94,7 +94,7 @@ export function AuthShell({ title, subtitle, children, footer }: AuthShellProps)
 
       <main className="flex flex-col px-5 py-8 sm:px-10 lg:px-16">
         <div className="flex items-center gap-3 lg:hidden">
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-ink text-base font-bold text-white">
+          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-ink text-base font-bold text-surface">
             K
           </span>
           <span className="text-lg font-semibold tracking-tight">{APP_NAME}</span>

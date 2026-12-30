@@ -46,6 +46,8 @@ checklist, tags, comments — moving live with the people who care about it.
 - **Realtime** — Socket.IO keeps every member's board in sync; disconnected clients fall back to
   refetching on reconnect/focus.
 - **Roles** — owner manages structure, invitations, members, and tags; members work on cards.
+- **Account appearance** — light, dark, or system theme; the choice is saved on the account so it
+  follows the user across browsers and devices.
 - **AI access** — an MCP server exposes 39 board tools, so Claude, Cursor, Codex, or any MCP
   client can work the board without a browser.
 
@@ -503,8 +505,8 @@ Sign-up hardening:
 ## Intentionally out of scope (v1)
 
 Multiple boards per workplace, attachments, due dates/reminders, @mentions and email
-notifications, email verification/password reset, OAuth, dark mode, activity history, global
-search, workplace deletion/ownership transfer, account deletion, and a Redis-scaled socket layer.
+notifications, email verification/password reset, OAuth, activity history, global search, workplace
+deletion/ownership transfer, account deletion, and a Redis-scaled socket layer.
 
 ## License
 

@@ -1,5 +1,7 @@
 @import 'tailwindcss';
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 /* Shared design tokens (see DESIGN.md). Both the app shell and the static
    marketing page import this file so a color or shadow changes in one place. */
 @theme {
@@ -18,9 +20,44 @@
   --color-danger: #dc2626;
   --color-danger-soft: #fef2f2;
   --color-success: #15803d;
+  --color-warning: #8a5a00;
+  --color-on-accent: #ffffff;
 
   --shadow-card: 0 1px 2px rgb(28 25 23 / 0.06), 0 1px 1px rgb(28 25 23 / 0.04);
   --shadow-lift: 0 18px 40px -12px rgb(28 25 23 / 0.3);
+}
+
+:root {
+  --selection-bg: #dbe2fb;
+  --scrollbar-thumb: #d8d4cf;
+  --board-dot: rgb(28 25 23 / 0.06);
+}
+
+/* The account's theme preference toggles this class on <html>. Overriding the
+   theme variables keeps every existing token-based utility in sync. */
+.dark {
+  color-scheme: dark;
+
+  --color-canvas: #0f0f0e;
+  --color-surface: #1a1917;
+  --color-surface-soft: #151413;
+  --color-ink: #f2efeb;
+  --color-muted: #a39c94;
+  --color-line: #2f2c28;
+  --color-accent: #7c93ff;
+  --color-accent-soft: #1c2440;
+  --color-danger: #f87171;
+  --color-danger-soft: #2a1515;
+  --color-success: #4ade80;
+  --color-warning: #e9c46a;
+  --color-on-accent: #0d1018;
+
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.4), 0 1px 1px rgb(0 0 0 / 0.3);
+  --shadow-lift: 0 18px 40px -12px rgb(0 0 0 / 0.6);
+
+  --selection-bg: #2b3a72;
+  --scrollbar-thumb: #3a3632;
+  --board-dot: rgb(242 239 235 / 0.07);
 }
 
 @layer base {
@@ -50,7 +87,7 @@
   }
 
   ::selection {
-    background: #dbe2fb;
+    background: var(--selection-bg);
   }
 
   :focus-visible {
@@ -59,7 +96,7 @@
 
   * {
     scrollbar-width: thin;
-    scrollbar-color: #d8d4cf transparent;
+    scrollbar-color: var(--scrollbar-thumb) transparent;
   }
 
   *::-webkit-scrollbar {
@@ -68,7 +105,7 @@
   }
 
   *::-webkit-scrollbar-thumb {
-    background-color: #d8d4cf;
+    background-color: var(--scrollbar-thumb);
     border-radius: 999px;
   }
 

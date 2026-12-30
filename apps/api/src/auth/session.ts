@@ -57,7 +57,7 @@ export const requireAuth: RequestHandler = async (req, _res, next) => {
 
   const user = await prisma.user.findUnique({
     where: { id: userId },
-    select: { id: true, username: true, email: true },
+    select: { id: true, username: true, email: true, themePreference: true },
   });
 
   if (!user) {

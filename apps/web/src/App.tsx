@@ -13,6 +13,7 @@ import { Toaster } from './components/ui/toaster';
 import { SiteFooter } from './components/SiteFooter';
 import { useAuth } from './features/auth/AuthProvider';
 import { AuthProvider } from './features/auth/AuthProvider';
+import { ThemeProvider } from './features/theme/ThemeProvider';
 import { LoginPage } from './features/auth/LoginPage';
 import { RegisterPage } from './features/auth/RegisterPage';
 import { NewWorkplaceDialog } from './features/workplace/NewWorkplaceDialog';
@@ -28,7 +29,7 @@ function Splash() {
   return (
     <div className="flex min-h-dvh items-center justify-center bg-canvas">
       <div className="flex items-center gap-3 text-muted">
-        <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-ink text-base font-bold text-white">
+        <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-ink text-base font-bold text-surface">
           K
         </span>
         <Loader2 className="h-4 w-4 animate-spin" />
@@ -82,7 +83,7 @@ function NoWorkplacePage() {
   return (
     <div className="flex min-h-full items-center justify-center p-6">
       <div className="max-w-sm text-center">
-        <span className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-ink text-lg font-bold text-white">
+        <span className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-ink text-lg font-bold text-surface">
           K
         </span>
         <h1 className="text-lg font-semibold text-ink">No workplaces yet</h1>
@@ -126,7 +127,7 @@ function NotFoundPage() {
             The page you’re looking for doesn’t exist or has moved.
           </p>
           <Link
-            className="mt-5 inline-flex h-9 items-center rounded-lg bg-accent px-3.5 text-sm font-medium text-white hover:bg-accent/90"
+            className="mt-5 inline-flex h-9 items-center rounded-lg bg-accent px-3.5 text-sm font-medium text-on-accent hover:bg-accent/90"
             to={user ? '/app' : '/login'}
           >
             Go to {user ? 'your board' : 'sign in'}
@@ -189,8 +190,10 @@ const router = createBrowserRouter([
 export function App() {
   return (
     <AuthProvider>
-      <RouterProvider router={router} />
-      <Toaster />
+      <ThemeProvider>
+        <RouterProvider router={router} />
+        <Toaster />
+      </ThemeProvider>
     </AuthProvider>
   );
 }

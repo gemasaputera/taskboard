@@ -1,4 +1,4 @@
-import { DEFAULT_COLUMN_NAMES, type MeResponse } from '@kanban/shared';
+import { DEFAULT_COLUMN_NAMES, type MeResponse, type ThemePreference } from '@kanban/shared';
 import type { Prisma } from '@prisma/client';
 import { prisma } from '../db';
 
@@ -30,6 +30,7 @@ export async function getMePayload(user: {
   id: string;
   username: string;
   email: string;
+  themePreference: ThemePreference;
 }): Promise<MeResponse> {
   const memberships = await prisma.membership.findMany({
     where: { userId: user.id },

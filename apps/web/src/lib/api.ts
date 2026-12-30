@@ -9,6 +9,7 @@ import type {
   MemberDto,
   Role,
   TagDto,
+  ThemePreference,
   WorkplaceDto,
   WorkplaceSummary,
 } from '@kanban/shared';
@@ -85,6 +86,8 @@ export interface CreateCardInput {
 
 export const api = {
   getMe: () => request<MeResponse>('/auth/me'),
+  updateThemePreference: (themePreference: ThemePreference) =>
+    request<MeResponse>('/auth/me', { method: 'PATCH', body: { themePreference } }),
   login: (input: LoginInput) => request<MeResponse>('/auth/login', { method: 'POST', body: input }),
   register: (input: RegisterInput) =>
     request<MeResponse>('/auth/register', { method: 'POST', body: input }),

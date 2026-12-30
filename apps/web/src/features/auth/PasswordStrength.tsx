@@ -8,7 +8,7 @@ interface PasswordStrengthProps {
 }
 
 const BAR_TONES = ['bg-danger', 'bg-danger', 'bg-[#e9c46a]', 'bg-success'];
-const LABEL_TONES = ['text-danger', 'text-danger', 'text-[#8a5a00]', 'text-success'];
+const LABEL_TONES = ['text-danger', 'text-danger', 'text-warning', 'text-success'];
 
 export function PasswordStrength({ password, identity }: PasswordStrengthProps) {
   if (password.length === 0) {
