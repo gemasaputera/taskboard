@@ -204,6 +204,32 @@ describe('auth', () => {
     expect(wrongPassword.status).toBe(401);
   });
 
+  it('stores the theme preference on the account', async () => {
+    const { agent, username } = await registerUser('theme');
+
+    const initial = await agent.get('/api/auth/me');
+    expect(initial.body.user.themePreference).toBe('system');
+
+    const updated = await agent.patch('/api/auth/me').send({ themePreference: 'dark' });
+    expect(updated.status).toBe(200);
+    expect(updated.body.user.themePreference).toBe('dark');
+
+    // A brand-new session sees the saved preference, not just the old browser.
+    const fresh = request.agent(app);
+    const login = await fresh.post('/api/auth/login').send({
+      identifier: username,
+      password: 'Kanban!Passw0rd',
+    });
+    expect(login.status).toBe(200);
+    expect(login.body.user.themePreference).toBe('dark');
+
+    const invalid = await agent.patch('/api/auth/me').send({ themePreference: 'midnight' });
+    expect(invalid.status).toBe(400);
+
+    const unchanged = await agent.get('/api/auth/me');
+    expect(unchanged.body.user.themePreference).toBe('dark');
+  });
+
   it('validates input and protects private routes', async () => {
     const invalid = await request(app).post('/api/auth/register').send({
       username: 'A',

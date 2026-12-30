@@ -183,11 +183,12 @@
     </script>
 
     <link rel="stylesheet" href="/src/landing.css" />
+    <script src="/theme-init.js"></script>
   </head>
   <body class="bg-canvas text-ink">
     <a
       href="#main"
-      class="sr-only-focusable rounded-lg bg-ink px-4 py-2 text-sm font-medium text-white"
+      class="sr-only-focusable rounded-lg bg-ink px-4 py-2 text-sm font-medium text-surface"
       >Skip to content</a
     >
 
@@ -201,7 +202,7 @@
           aria-label="Kanban home"
         >
           <span
-            class="flex h-8 w-8 items-center justify-center rounded-xl bg-ink text-sm font-bold text-white"
+            class="flex h-8 w-8 items-center justify-center rounded-xl bg-ink text-sm font-bold text-surface"
             >K</span
           >
           <span class="text-[15px] font-semibold tracking-tight">Kanban</span>
@@ -227,7 +228,7 @@
           >
           <a
             href="/register"
-            class="inline-flex h-9 items-center rounded-lg bg-accent px-3.5 text-sm font-medium text-white transition-colors hover:bg-accent/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40 focus-visible:ring-offset-2"
+            class="inline-flex h-9 items-center rounded-lg bg-accent px-3.5 text-sm font-medium text-on-accent transition-colors hover:bg-accent/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40 focus-visible:ring-offset-2"
             >Start free</a
           >
         </div>
@@ -404,7 +405,7 @@
         </div>
       </section>
 
-      <section id="ai" class="bg-ink text-white">
+      <section id="ai" class="bg-[#1c1917] text-white">
         <div
           class="mx-auto grid w-full max-w-6xl gap-12 px-5 py-16 sm:px-10 lg:grid-cols-[1.1fr_1fr] lg:gap-16 lg:py-20"
         >
@@ -718,7 +719,7 @@ docker run -d --name kanban -p 4000:4000 \
         <div class="max-w-xs">
           <a href="/" class="inline-flex items-center gap-2.5" aria-label="Kanban home">
             <span
-              class="flex h-8 w-8 items-center justify-center rounded-xl bg-ink text-sm font-bold text-white"
+              class="flex h-8 w-8 items-center justify-center rounded-xl bg-ink text-sm font-bold text-surface"
               >K</span
             >
             <span class="text-[15px] font-semibold tracking-tight">Kanban</span>

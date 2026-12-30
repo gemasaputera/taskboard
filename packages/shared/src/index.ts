@@ -4,6 +4,10 @@ export const APP_NAME = 'Kanban';
 export const SESSION_COOKIE = 'kanban_session';
 export const SESSION_DAYS = 7;
 
+export const THEME_PREFERENCES = ['light', 'dark', 'system'] as const;
+export type ThemePreference = (typeof THEME_PREFERENCES)[number];
+export const themePreferenceSchema = z.enum(THEME_PREFERENCES);
+
 export const DEFAULT_COLUMN_NAMES = ['To Do', 'Revision', 'On Progress', 'Done'] as const;
 
 export const TAG_COLORS = [
@@ -322,6 +326,10 @@ export const loginSchema = z.object({
   password: z.string().min(1, 'Enter your password.').max(LIMITS.passwordMax),
 });
 
+export const updateMeSchema = z.object({
+  themePreference: themePreferenceSchema,
+});
+
 export const workplaceNameSchema = z
   .string()
   .trim()
@@ -468,6 +476,7 @@ export interface UserSummary {
   id: string;
   username: string;
   email: string;
+  themePreference: ThemePreference;
 }
 
 export interface WorkplaceSummary {

@@ -51,7 +51,7 @@ export function SiteFooter({ className }: { className?: string }) {
             className="inline-flex items-center gap-2.5 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40"
             aria-label={`${APP_NAME} home`}
           >
-            <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-ink text-sm font-bold text-white">
+            <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-ink text-sm font-bold text-surface">
               K
             </span>
             <span className="text-[15px] font-semibold tracking-tight text-ink">{APP_NAME}</span>

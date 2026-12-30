@@ -1,5 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
-import { Bell, LogOut, Users } from 'lucide-react';
+import type { ThemePreference } from '@kanban/shared';
+import { Bell, Check, LogOut, Monitor, Moon, Sun, Users } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Avatar } from './ui/avatar';
@@ -18,10 +19,18 @@ import { cn } from '../lib/utils';
 import { useAuth } from '../features/auth/AuthProvider';
 import { InvitationsDialog } from '../features/invitations/InvitationsDialog';
 import { MembersDialog } from '../features/members/MembersDialog';
+import { useTheme } from '../features/theme/ThemeProvider';
 import { WorkplaceSwitcher, useCurrentWorkplaceId } from '../features/workplace/WorkplaceSwitcher';
+
+const THEME_OPTIONS: Array<{ value: ThemePreference; label: string; icon: typeof Sun }> = [
+  { value: 'light', label: 'Light', icon: Sun },
+  { value: 'dark', label: 'Dark', icon: Moon },
+  { value: 'system', label: 'System', icon: Monitor },
+];
 
 export function TopBar() {
   const { user, workplaces, logout } = useAuth();
+  const { preference, setPreference } = useTheme();
   const navigate = useNavigate();
   const currentWorkplaceId = useCurrentWorkplaceId();
   const currentWorkplace = workplaces.find((workplace) => workplace.id === currentWorkplaceId);
@@ -66,7 +75,7 @@ export function TopBar() {
         className="flex shrink-0 items-center gap-2 rounded-lg px-1 py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40"
         aria-label="Kanban home"
       >
-        <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-ink text-sm font-bold text-white">
+        <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-ink text-sm font-bold text-surface">
           K
         </span>
         <span className="hidden text-[15px] font-semibold tracking-tight text-ink sm:block">
@@ -119,7 +128,7 @@ export function TopBar() {
         >
           <Bell className="h-4 w-4" />
           {invitationCount > 0 ? (
-            <span className="absolute right-1 top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-danger px-1 text-[9px] font-bold leading-none text-white">
+            <span className="absolute right-1 top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-danger px-1 text-[9px] font-bold leading-none text-on-accent">
               {invitationCount > 9 ? '9+' : invitationCount}
             </span>
           ) : null}
@@ -148,6 +157,23 @@ export function TopBar() {
                 {currentWorkplace.role === 'OWNER' ? 'Owner' : 'Member'}
               </div>
             ) : null}
+            <DropdownMenuSeparator />
+            <DropdownMenuLabel>Appearance</DropdownMenuLabel>
+            {THEME_OPTIONS.map(({ value, label, icon: Icon }) => (
+              <DropdownMenuItem
+                key={value}
+                className="justify-between"
+                onSelect={() => void setPreference(value)}
+              >
+                <span className="flex items-center gap-2">
+                  <Icon className="h-4 w-4" />
+                  {label}
+                </span>
+                {preference === value ? (
+                  <Check className="h-3.5 w-3.5 shrink-0 text-accent" />
+                ) : null}
+              </DropdownMenuItem>
+            ))}
             <DropdownMenuSeparator />
             <DropdownMenuItem destructive onSelect={() => void handleLogout()}>
               <LogOut className="h-4 w-4" />

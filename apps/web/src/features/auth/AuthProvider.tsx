@@ -1,4 +1,4 @@
-import { REALTIME_EVENTS, type MeResponse, type RealtimePayload, type UserSummary, type WorkplaceSummary } from '@kanban/shared';
+import { REALTIME_EVENTS, type MeResponse, type RealtimePayload, type ThemePreference, type UserSummary, type WorkplaceSummary } from '@kanban/shared';
 import { useQueryClient } from '@tanstack/react-query';
 import {
   createContext,
@@ -19,6 +19,7 @@ interface AuthContextValue {
   register: (input: RegisterInput) => Promise<void>;
   logout: () => Promise<void>;
   refresh: () => Promise<void>;
+  updateThemePreference: (preference: ThemePreference) => Promise<void>;
 }
 
 const AuthContext = createContext<AuthContextValue | null>(null);
@@ -69,6 +70,25 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       active = false;
     };
   }, [apply]);
+
+  const updateThemePreference = useCallback(
+    async (preference: ThemePreference) => {
+      const previous = user?.themePreference;
+      setUser((current) => (current ? { ...current, themePreference: preference } : current));
+
+      try {
+        apply(await api.updateThemePreference(preference));
+      } catch (error) {
+        if (previous) {
+          setUser((current) =>
+            current ? { ...current, themePreference: previous } : current,
+          );
+        }
+        throw error;
+      }
+    },
+    [apply, user?.themePreference],
+  );
 
   const login = useCallback(
     async (input: LoginInput) => {
@@ -208,7 +228,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   return (
     <AuthContext.Provider
-      value={{ user, workplaces, loading, login, register, logout, refresh }}
+      value={{ user, workplaces, loading, login, register, logout, refresh, updateThemePreference }}
     >
       {children}
     </AuthContext.Provider>

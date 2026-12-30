@@ -72,6 +72,7 @@ Common codes include `UNAUTHENTICATED` (401), `FORBIDDEN` (403), `NOT_FOUND` (40
 | `POST` | `/api/auth/login`        | Sign in with `identifier` (username or email) and `password` |
 | `POST` | `/api/auth/logout`       | Clear the session cookie                                     |
 | `GET`  | `/api/auth/me`           | Current user and workplaces                                  |
+| `PATCH`| `/api/auth/me`           | Update the account's `themePreference` (`light`, `dark`, `system`) |
 
 ### Sign-up validation
 

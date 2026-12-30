@@ -3,6 +3,7 @@ import {
   availabilityQuerySchema,
   loginSchema,
   registerSchema,
+  updateMeSchema,
   type AvailabilityResponse,
 } from '@kanban/shared';
 import { Router } from 'express';
@@ -131,7 +132,12 @@ authRouter.post('/register', async (req, res) => {
   setSessionCookie(res, token);
 
   res.status(201).json(
-    await getMePayload({ id: user.id, username: user.username, email: user.email }),
+    await getMePayload({
+      id: user.id,
+      username: user.username,
+      email: user.email,
+      themePreference: user.themePreference,
+    }),
   );
 });
 
@@ -152,7 +158,14 @@ authRouter.post('/login', async (req, res) => {
   const token = await signSession(user.id);
   setSessionCookie(res, token);
 
-  res.json(await getMePayload({ id: user.id, username: user.username, email: user.email }));
+  res.json(
+    await getMePayload({
+      id: user.id,
+      username: user.username,
+      email: user.email,
+      themePreference: user.themePreference,
+    }),
+  );
 });
 
 authRouter.post('/logout', (_req, res) => {
@@ -162,4 +175,22 @@ authRouter.post('/logout', (_req, res) => {
 
 authRouter.get('/me', requireAuth, async (req, res) => {
   res.json(await getMePayload(currentUser(req)));
+});
+
+authRouter.patch('/me', requireAuth, async (req, res) => {
+  const user = currentUser(req);
+  const { themePreference } = parseBody(updateMeSchema, req.body);
+
+  const updated = await prisma.user.update({
+    where: { id: user.id },
+    data: { themePreference },
+    select: {
+      id: true,
+      username: true,
+      email: true,
+      themePreference: true,
+    },
+  });
+
+  res.json(await getMePayload(updated));
 });
