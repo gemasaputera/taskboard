@@ -27,6 +27,6 @@ jobs:
         run: node scripts/validate-readme-docs.mjs
 
       - name: Upload docs to ReadMe
-        uses: readmeio/rdme@v10
+        uses: readmeio/rdme@v12
         with:
           rdme: docs upload ./docs/readme --branch=stable --key=${{ secrets.README_API_KEY }}
